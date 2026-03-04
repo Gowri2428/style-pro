@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StyleSense - AI Fashion Stylist</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- AI Background Animations -->
+    <div class="background-animation">
+        <div class="animated-bg"></div>
+        <div class="particles" id="particlesContainer"></div>
+        <div class="orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+            <div class="orb orb-4"></div>
+        </div>
+        <svg class="neural-network" viewBox="0 0 1200 800" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ff1744;stop-opacity:0.5" />
+                    <stop offset="50%" style="stop-color:#ff69b4;stop-opacity:0.4" />
+                    <stop offset="100%" style="stop-color:#ff9a9e;stop-opacity:0.3" />
+                </linearGradient>
+            </defs>
+            <g class="neural-lines"></g>
+        </svg>
+    </div>
+
+    <h1>StyleSense 👗✨</h1>
+    <h3>Your AI Fashion Recommendation System</h3>
+    <p class="tagline">Smart. Personalized. Stylish.</p>
+
+    <form id="fashionForm">
+        <div class="form-section">
+            <h4>Basic Info</h4>
+            
+            <div class="field">
+                <label for="gender">Gender:</label>
+                <select id="gender" required>
+                    <option value="">Select</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Unisex</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="occasion">Occasion:</label>
+                <select id="occasion" required>
+                    <option value="">Select</option>
+                    <option>Party</option>
+                    <option>Casual</option>
+                    <option>Office</option>
+                    <option>Wedding</option>
+                    <option>Formal Event</option>
+                    <option>Beach</option>
+                    <option>Gym/Sports</option>
+                    <option>Date Night</option>
+                    <option>Festival</option>
+                    <option>Travel</option>
+                    <option>Everyday</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h4>Preferences</h4>
+            
+            <div class="field">
+                <label for="color">Preferred Color:</label>
+                <div class="color-picker-group">
+                    <input type="text" id="color" placeholder="e.g. red, navy, white" required>
+                    <div class="color-presets">
+                        <button type="button" class="color-btn" data-color="Red" title="Red" style="background: #ff1744;"></button>
+                        <button type="button" class="color-btn" data-color="Navy" title="Navy" style="background: #1a237e;"></button>
+                        <button type="button" class="color-btn" data-color="Black" title="Black" style="background: #000;"></button>
+                        <button type="button" class="color-btn" data-color="White" title="White" style="background: #fff; border: 1px solid #ccc;"></button>
+                        <button type="button" class="color-btn" data-color="Pink" title="Pink" style="background: #ff69b4;"></button>
+                        <button type="button" class="color-btn" data-color="Gold" title="Gold" style="background: #ffd700;"></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="budget">Budget:</label>
+                <select id="budget" required>
+                    <option value="">Select</option>
+                    <option>Low ($0-50)</option>
+                    <option>Medium ($50-150)</option>
+                    <option>High ($150+)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="size">Size:</label>
+                <select id="size">
+                    <option value="">Any Size</option>
+                    <option>XS</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                    <option>XXL</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="material">Preferred Material:</label>
+                <select id="material">
+                    <option value="">Any Material</option>
+                    <option>Cotton</option>
+                    <option>Silk</option>
+                    <option>Linen</option>
+                    <option>Denim</option>
+                    <option>Polyester</option>
+                    <option>Wool</option>
+                    <option>Leather</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="style">Style Preference:</label>
+                <select id="style">
+                    <option value="">Any Style</option>
+                    <option>Classic/Timeless</option>
+                    <option>Modern/Trendy</option>
+                    <option>Casual/Relaxed</option>
+                    <option>Sexy/Bold</option>
+                    <option>Minimal/Elegant</option>
+                    <option>Ethnic/Traditional</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h4>Additional Options</h4>
+            
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" id="sustainableOnly"> 
+                    <span>Sustainable/Eco-Friendly</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="discountItems"> 
+                    <span>Show Discounted Items</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="newArrivals"> 
+                    <span>New Arrivals Only</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="submit" id="generateBtn" class="primary-btn">✨ Generate Outfit</button>
+            <div class="presets">
+                <button type="button" id="presetFemale" class="secondary-btn">👩 Female</button>
+                <button type="button" id="presetMale" class="secondary-btn">👨 Male</button>
+            </div>
+        </div>
+    </form>
+            <button type="submit" id="generateBtn">Generate Outfit</button>
+            <div class="presets">
+                <button type="button" id="presetFemale">Quick: Female</button>
+                <button type="button" id="presetMale">Quick: Male</button>
+            </div>
+        </div>
+    </form>
+
+    <div id="resultArea">
+        <div id="spinner" aria-hidden="true" class="hidden"></div>
+        <div id="resultBox" class="hidden">
+            <h4>✨ AI Shopping Suggestions</h4>
+            <div id="preferenceSummary" class="preference-summary" aria-live="polite"></div>
+            <div id="imageGallery" class="image-gallery"></div>
+            <div id="result" aria-live="polite"></div>
+            <div class="result-actions">
+                <button id="downloadPrefsBtn">Download Preferences</button>
+                <button id="copyBtn">Copy</button>
+                <button id="saveBtn">Save</button>
+                <button id="clearBtn">Clear</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+
+</body>
+</html>
